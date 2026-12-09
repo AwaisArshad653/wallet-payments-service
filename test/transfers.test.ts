@@ -36,6 +36,13 @@ describe('POST /transfers', () => {
     expect(res.body.error.code).toBe(code);
   });
 
+  it('GET / lists the endpoints', async () => {
+    const res = await t.http.get('/').expect(200);
+    const paths = (res.body.endpoints as { method: string; path: string }[]).map((e) => `${e.method} ${e.path}`);
+    expect(paths).toContain('POST /transfers');
+    expect(paths).toContain('POST /webhooks/provider');
+  });
+
   it('requires an Idempotency-Key', async () => {
     const res = await t.http.post('/transfers').send({ fromUserId: alice, toUserId: bob, amountMinor: 1, currency: 'NGN' });
     expect(res.status).toBe(400);

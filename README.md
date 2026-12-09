@@ -13,7 +13,7 @@ Requires Node.js 20.6+ (developed on Node 22). No database server is needed.
 
 ```bash
 npm install
-npm test             # 39 tests, including a multi-threaded concurrency test
+npm test             # 40 tests, including a multi-threaded concurrency test
 npm run typecheck
 npm start            # http://localhost:3000, database in data/wallet.db
 ```
@@ -56,6 +56,7 @@ It prints JSON with `missingInOurRecords`, `missingAtProvider` and `amountMismat
 
 | Method & path | Notes |
 |---|---|
+| `GET /` | Lists these endpoints (handy when opening the server in a browser). |
 | `POST /users` `{currency}` | Creates a user and their single wallet. |
 | `GET /users/:id/wallet` | Balance (derived from the ledger), `status: ok \| in_debt`, last 50 entries. |
 | `POST /transfers` `{fromUserId,toUserId,amountMinor,currency}` + `Idempotency-Key` | `201` on success. |

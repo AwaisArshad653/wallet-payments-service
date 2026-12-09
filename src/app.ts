@@ -64,6 +64,39 @@ export function createApp({ db, webhookSecret, processor, topupOptions }: AppDep
     res.json(topupView(t));
   });
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'wallet-payments-service',
+      docs: 'See README.md for request bodies, error codes and design notes.',
+      endpoints: [
+        { method: 'GET', path: '/health', description: 'Liveness check' },
+        { method: 'POST', path: '/users', body: '{ currency: "NGN" | "USD" }', description: 'Create a user and their wallet' },
+        { method: 'GET', path: '/users/:userId/wallet', description: 'Balance (derived from the ledger) and recent entries' },
+        {
+          method: 'POST',
+          path: '/transfers',
+          headers: 'Idempotency-Key',
+          body: '{ fromUserId, toUserId, amountMinor, currency }',
+          description: 'Move money between two wallets in the same currency',
+        },
+        {
+          method: 'POST',
+          path: '/topups',
+          headers: 'Idempotency-Key',
+          body: '{ userId, amountMinor, currency }',
+          description: 'Create a pending top-up with a provider reference',
+        },
+        { method: 'GET', path: '/topups/:id', description: 'Top-up status and refunded amount' },
+        {
+          method: 'POST',
+          path: '/webhooks/provider',
+          headers: 'X-Provider-Signature (hex HMAC-SHA256 of the raw body)',
+          description: 'Provider events: payment.succeeded, payment.failed, payment.refunded',
+        },
+      ],
+    });
+  });
+
   app.get('/health', (_req, res) => {
     res.json({ ok: true });
   });
