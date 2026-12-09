@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-08",
+  "provider": "demo-provider",
+  "payments": [
+    { "providerReference": "prv_demo_001", "amountMinor": 5000, "currency": "USD", "status": "succeeded" },
+    { "providerReference": "prv_demo_002", "amountMinor": 200000, "currency": "NGN", "status": "succeeded" },
+    { "providerReference": "prv_demo_004", "amountMinor": 100000, "currency": "NGN", "status": "succeeded" },
+    { "providerReference": "prv_unknown_999", "amountMinor": 7500, "currency": "USD", "status": "succeeded" },
+    { "providerReference": "prv_demo_005", "amountMinor": 1000, "currency": "USD", "status": "failed" }
+  ]
+}

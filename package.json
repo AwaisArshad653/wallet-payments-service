@@ -1,0 +1,33 @@
+{
+  "name": "wallet-payments-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wallet and payments service: double-entry ledger, idempotent transfers, provider top-ups via signed webhooks, daily reconciliation.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx src/scripts/seed.ts",
+    "reconcile": "tsx src/scripts/reconcile.ts",
+    "sign-webhook": "tsx src/scripts/sign-webhook.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
